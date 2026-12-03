@@ -25,6 +25,15 @@ export default defineConfig({
               .child(S.document().schemaType('skills').documentId('skills')),
             // Drag to reorder: the order is saved in each project's orderRank field
             orderableDocumentListDeskItem({type: 'project', title: 'Projects', S, context}),
+            // Articles, newest first
+            S.listItem()
+              .title('Case studies')
+              .id('caseStudy')
+              .child(
+                S.documentTypeList('caseStudy')
+                  .title('Case studies')
+                  .defaultOrdering([{field: 'publishedAt', direction: 'desc'}]),
+              ),
           ]),
     }),
     visionTool(),
